@@ -1,7 +1,6 @@
 # MediQueue - Hospital Patient Management System
 
-**Name:** Sania Batool  
-**Department:** BS AI
+
 
 ## How to Run
 1. Install Python 3.8+ from python.org. On Windows, select "Add Python to PATH".
