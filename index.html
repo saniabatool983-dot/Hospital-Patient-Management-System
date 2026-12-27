@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MediQueue - Hospital Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🏥 MediQueue</h1>
+    <p>Hospital Patient Management System (DSA Project)</p>
+    <p><b>Sania Batool</b> | Department: BS AI</p>
+  </header>
+  <div id="msg"></div>
+
+  <main>
+    <section>
+      <h2>Register Patient</h2>
+      <form id="registerForm">
+        <input name="name" placeholder="Patient Name" required>
+        <input name="age" type="number" min="0" max="120" placeholder="Age" required>
+        <input name="disease" placeholder="Condition / Problem" required>
+        <select name="priority">
+          <option value="normal">Normal</option>
+          <option value="emergency">Emergency</option>
+        </select>
+        <button>Register</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Waiting Line <small>Queue</small></h2>
+      <div class="row">
+        <button id="nextBtn">Call Next Patient</button>
+        <button id="undoBtn" class="grey">Undo <span id="undoCount"></span></button>
+      </div>
+      <h3 class="red">Emergency</h3>
+      <ol id="emergency"></ol>
+      <h3>Normal</h3>
+      <ol id="normal"></ol>
+    </section>
+
+    <section class="wide">
+      <h2>Search <small>Searching</small></h2>
+      <form id="searchForm" class="row">
+        <select name="mode">
+          <option value="id">By ID (Tree Search)</option>
+          <option value="name">By part of name (Linear)</option>
+          <option value="exact">By full name (Binary)</option>
+        </select>
+        <input name="q" placeholder="Enter your search" required>
+        <button>Search</button>
+      </form>
+      <div id="searchResult"></div>
+    </section>
+
+    <section class="wide">
+      <h2>All Patients <small>Merge Sort</small></h2>
+      <label>Sort by
+        <select id="sort">
+          <option value="id">ID</option>
+          <option value="name">Name</option>
+          <option value="age">Age</option>
+        </select>
+      </label>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>ID</th><th>Name</th><th>Age</th><th>Problem</th><th>Re-queue</th></tr></thead>
+          <tbody id="patients"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Patient Records Tree <small>AVL Tree</small></h2>
+      <div id="tree" class="scroll tree"></div>
+    </section>
+
+    <section class="wide">
+      <h2>Treated Patients</h2>
+      <ul id="treated"></ul>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
